@@ -1,104 +1,158 @@
-/* Colours: change them here. The second block is for dark mode. */
+/* Colours: change them here. */
 :root {
-  --page: #ffffff;
-  --text: #151a2d;
-  --quiet: #555c73;
-  --line: #d5d9e6;
-  --blue: #2340d4;
-  --link: #2340d4;
-  --yellow: #ffb81c;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #10131f;
-    --text: #eef0f8;
-    --quiet: #a9b0c6;
-    --line: #323850;
-    --link: #a3b2ff;
-  }
+  --beige: #f3eadb;
+  --white: #ffffff;
+  --sand: #ecd3ae;
+  --caramel: #c9955c;
+  --brown: #7a4a28;
+  --dark: #3a2417;
+  --quiet: #644a37;
+  --line: #d9c5a8;
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--text);
+  color: var(--dark);
+  background: var(--beige);
   font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
-h1 { font-size: clamp(48px, 8vw, 72px); line-height: 1.05; letter-spacing: -0.03em; }
-h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 12px; }
+h1, h2, nav, dt, .button, .tech { font-family: var(--code); }
+h1 { font-size: clamp(42px, 7vw, 68px); line-height: 1.1; letter-spacing: -0.05em; white-space: nowrap; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.03em; margin-bottom: 12px; }
 h3 { font-size: 17px; }
-a { color: var(--link); text-underline-offset: 4px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* A typing cursor after the name; it blinks a few times, then stays */
+h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.8em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  background: var(--caramel);
+  animation: blink 1s steps(1) 6;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Links: brown, with a caramel underline that grows behind the text on hover */
+a {
+  color: var(--brown);
+  text-decoration: none;
+  background: linear-gradient(var(--caramel), var(--caramel)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.3s, color 0.3s;
+}
+a:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
 
 /* Layout */
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
-.section { padding-block: 56px; }
-.columns { display: grid; gap: 40px 64px; }
+.section { padding-block: 56px 0; }
+footer.section { padding-bottom: 64px; }
+.columns { display: grid; gap: 24px; }
+.cards { margin-top: 24px; }
 .lead { font-size: 20px; line-height: 1.5; max-width: 34em; }
-.tech { color: var(--quiet); }
+.tech { color: var(--quiet); font-size: 15px; margin-block: 8px; }
 
 /* Top of the page */
-nav { display: flex; flex-wrap: wrap; gap: 0 22px; padding-block: 12px; }
-nav a { padding-block: 10px; color: var(--text); text-decoration: none; }
-nav a:hover { text-decoration: underline; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-block: 20px; font-size: 14px; }
+nav a { padding-block: 8px; color: var(--dark); background-size: 0 2px; }
 .intro { display: grid; gap: 36px 64px; padding-block: 28px 56px; }
 .intro .lead { margin-top: 18px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
-.actions a { padding-block: 10px; }
+.actions a { padding-block: 8px; }
 .actions .button {
-  padding: 12px 22px;
-  border-radius: 6px;
-  background: var(--blue);
-  color: #ffffff;
+  padding: 13px 22px;
+  color: var(--white);
   font-weight: 600;
-  text-decoration: none;
+  background: linear-gradient(100deg, var(--brown) 40%, var(--caramel) 50%, var(--dark) 60%) 0 0 / 300% 100%;
+  transition: background-position 0.6s;
 }
-.actions .button:hover { background: #1a31a8; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
-dt { color: var(--quiet); }
+dt { color: var(--quiet); font-size: 15px; }
 .facts dd { font-weight: 600; }
 
-/* Dots and Boxes board */
+/* Dots and Boxes board: boxes light up under the mouse, then fade slowly */
 .board { display: block; width: 100%; max-width: 440px; }
-.board #dots { fill: var(--text); }
-.board #grid path { fill: none; stroke: var(--text); stroke-width: 4; }
-.board .moves { fill: none; stroke: var(--text); stroke-width: 3; }
-.player-one { fill: var(--blue); }
-.player-two { fill: var(--yellow); }
+.cells path { fill: var(--white); transition: fill 1.4s; }
+.cells .o { fill: var(--brown); }
+.cells .i { fill: var(--caramel); }
+.cells .o, .cells .i { stroke: var(--dark); stroke-width: 3; }
+.moves { fill: none; stroke: var(--dark); stroke-width: 3; }
+#dots { fill: var(--dark); }
+.moves, .dots { pointer-events: none; }
 
-/* MyOdit */
-.main-project { background: var(--blue); color: #ffffff; padding-block: 56px; }
-.main-project h2 { font-size: 40px; }
+/* Boxes with a dot on each corner, like the game */
+.box {
+  position: relative;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(110deg, var(--white) 45%, var(--sand) 75%, var(--beige)) 0 0 / 300% 100%;
+  background-origin: border-box;
+  transition: background-position 0.8s, border-color 0.4s;
+}
+.box::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  --dot: radial-gradient(circle, var(--dark) 4px, transparent 4.5px);
+  background: var(--dot) 0 0, var(--dot) 100% 0, var(--dot) 0 100%, var(--dot) 100% 100%;
+  background-size: 9px 9px;
+  background-repeat: no-repeat;
+}
+.main-project {
+  color: var(--white);
+  border-color: var(--dark);
+  background-image: linear-gradient(110deg, var(--dark) 40%, var(--brown) 65%, #5b3620);
+}
+.main-project h2 { font-size: 36px; }
 .main-project .lead { margin-bottom: 18px; }
-.main-project ul { padding-left: 20px; margin-bottom: 18px; }
+.main-project ul { padding-left: 20px; margin-bottom: 14px; }
 .main-project li { padding-block: 3px; }
-.main-project li::marker { color: var(--yellow); }
-.main-project .tech { color: #dfe4ff; }
-article .tech, #experience .tech { margin-block: 4px 10px; }
+.main-project li::marker { color: var(--caramel); }
+.main-project .tech { color: var(--sand); }
 
-/* Experience, skills, contact */
-.ruled { background: linear-gradient(var(--line), var(--line)) top / calc(100% - 48px) 1px no-repeat; }
-.skills { display: grid; gap: 18px; }
-footer a { display: inline-block; padding-block: 8px; overflow-wrap: anywhere; }
+/* Skills and contact */
+.skills div {
+  padding: 14px 12px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--sand), var(--white)) no-repeat 0 0 / 0 100%;
+  transition: background-size 0.5s;
+}
+footer a { overflow-wrap: anywhere; }
+footer p { padding-block: 8px; }
+
+/* Mouse effects (only on devices that have a mouse) */
+@media (hover: hover) {
+  a:hover { color: var(--dark); background-size: 100% 100%; }
+  nav a:hover { background-size: 100% 2px; }
+  .actions .button:hover { color: var(--white); background-size: 300% 100%; background-position: 100% 0; }
+  .box:hover { background-position: 100% 0; border-color: var(--brown); }
+  .skills div:hover { background-size: 100% 100%; }
+  .cells path:hover { fill: var(--caramel); transition-duration: 0s; }
+  .cells path:nth-child(3n):hover { fill: var(--sand); }
+  .cells path:nth-child(3n + 1):hover { fill: var(--brown); }
+  .cells .o:hover, .cells .o:nth-child(n):hover { fill: var(--sand); }
+  .cells .i:hover, .cells .i:nth-child(n):hover { fill: var(--dark); }
+}
 
 /* Wider screens */
 @media (min-width: 700px) {
+  nav { gap: 4px 24px; font-size: 15px; }
   .columns { grid-template-columns: 1fr 1fr; }
+  .main-project { padding: 40px; }
+  .main-project .columns { gap: 48px; }
   .intro { grid-template-columns: 1.15fr 1fr; align-items: center; }
   .board { justify-self: end; }
   .facts { grid-column: 1 / -1; grid-template-columns: repeat(4, auto); justify-content: space-between; }
-  .skills div { display: grid; grid-template-columns: 160px 1fr; }
+  .skills div { display: grid; grid-template-columns: 150px 1fr; }
 }
 
+/* For people who turned animations off on their device */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-@media print {
-  .main-project { background: none; color: inherit; }
-  .main-project .tech { color: inherit; }
+  *, *::after { animation: none !important; transition: none !important; }
 }
