@@ -103,6 +103,10 @@ dt { color: var(--quiet); font-size: 15px; }
   background-size: 9px 9px;
   background-repeat: no-repeat;
 }
+.wide { grid-column: 1 / -1; }
+.wide p { max-width: 46em; }
+/* The link covers its whole card, so you can click anywhere on it */
+.card-link::before { content: ""; position: absolute; inset: 0; }
 .main-project {
   color: var(--white);
   border-color: var(--dark);
